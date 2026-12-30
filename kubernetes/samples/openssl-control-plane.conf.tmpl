@@ -95,6 +95,21 @@ req_extensions     = v3_extensions
 [ scheduler_dn ]
 CN = system:kube-scheduler
 
+# Scheduler TLS
+[ scheduler-tls ]
+distinguished_name = scheduler-tls_dn
+prompt             = no
+req_extensions     = scheduler-tls_ext
+
+[ scheduler-tls_dn ]
+CN = system:kube-scheduler
+
+[ scheduler-tls_ext ]
+basicConstraints = CA:FALSE
+extendedKeyUsage = serverAuth
+keyUsage         = critical, digitalSignature, keyEncipherment
+subjectAltName   = @apiserver_alt_names
+
 # Admin
 
 [ admin ]

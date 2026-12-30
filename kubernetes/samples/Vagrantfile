@@ -8,6 +8,7 @@ BOX_TIMEOUT = 300
 
 # Unfortunately, these networks do not show up in the VirtualBox UI.
 K8S_NETWORK = "k8s_int_net"
+K8S_NAT_NETWORK = "k8s_nat_net"
 
 # dualstack or ipv6-only
 NETWORK_MODE = ENV['NETWORK_MODE'] ? ENV['NETWORK_MODE'] : "ipv6-only"
@@ -18,6 +19,47 @@ NODES = [
   { cpus: 1, ram: 2048, ip6: "fd00:192:168:56::21", ip: "192.168.56.21", name: "worker-01" },
   { cpus: 1, ram: 2048, ip6: "fd00:192:168:56::22", ip: "192.168.56.22", name: "worker-02" },
 ]
+
+# Make a new internal network interface, and adds a NAT network service.
+# You must use this command before you can attach the VM to the NAT network.
+def setup_nat_network(cfg, name)
+    is_windows = Gem::win_platform? # Dynamic cross-platform detection built into Ruby
+    # For macOS / Linux: Use global path and redirect to '/dev/null'
+    vbox_exe  = "vboxmanage"
+    if is_windows
+        # For Windows: Check environment variable, use double-quotes for spaces, and redirect to 'nul'
+        vbox_path = ENV["VBOX_MSI_INSTALL_PATH"] ? "#{ENV['VBOX_MSI_INSTALL_PATH']}VBoxManage.exe" : "C:\\Program Files\\Oracle\\VirtualBox\\VBoxManage.exe"
+        puts "executable path: #{vbox_path}"
+        vbox_exe  = "\"#{vbox_path}\""
+    end
+    # & 'C:\Program Files\Oracle\VirtualBox\VBoxManage.exe' list natnets
+    # & 'C:\Program Files\Oracle\VirtualBox\VBoxManage.exe' natnetwork add --netname k8s_nat_net_test --network 192.168.56.0/24 --dhcp off --ipv6 on
+    # & 'C:\Program Files\Oracle\VirtualBox\VBoxManage.exe' natnetwork remove --netname k8s_nat_net_test
+    cfg.trigger.before :up do | t |
+        t.info = "setting up NAT network #{K8S_NAT_NETWORK}"
+        cfg.vm.provider "virtualbox" do |v|
+            v.customize [
+              "natnetwork",
+              "add",
+              "--enable",
+              "--netname", K8S_NAT_NETWORK,
+              "--ipv6", "on",
+            ]
+            v.customize ["list", "natnets"]
+        end
+    end
+
+    cfg.trigger.after :destroy do |t|
+        nat_networks = `#{vbox_exe} list natnets`
+        puts "NAT networks: #{nat_networks}"
+        if nat_networks.include?(K8S_NAT_NETWORK)
+            cfg.vm.provider "virtualbox" do |v|
+                t.info = "removing NAT network #{K8S_NAT_NETWORK}"
+                v.customize ["natnetwork", "remove", "--netname", K8S_NAT_NETWORK]
+            end
+        end
+    end
+end
 
 # Setup a network adapter on the guest machine using netplan.
 def configure_adapter(node, interface, ip4, ip6, mode)
@@ -65,6 +107,8 @@ Vagrant.configure("2") do |config|
     config.vm.provider :virtualbox do |vb|
         vb.linked_clone = true
     end
+
+    setup_nat_network(config, K8S_NAT_NETWORK)
 
     # Provision Nodes.
     NODES.each_with_index do |node, i|

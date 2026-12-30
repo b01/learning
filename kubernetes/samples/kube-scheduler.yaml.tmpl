@@ -10,9 +10,9 @@ spec:
   containers:
   - command:
     - kube-scheduler
-    - "--bind-address=::"
     - --authentication-kubeconfig=/etc/kubernetes/scheduler.conf
     - --authorization-kubeconfig=/etc/kubernetes/scheduler.conf
+    - "--bind-address=::"
     - --kubeconfig=/etc/kubernetes/scheduler.conf
     - --leader-elect=true
     image: "registry.k8s.io/kube-scheduler:${KUBE_IMG_VER}"
@@ -21,7 +21,7 @@ spec:
       failureThreshold: 8
       httpGet:
         path: /livez
-        port: 10259
+        port: probe-port
         scheme: HTTPS
       initialDelaySeconds: 10
       periodSeconds: 10
@@ -31,11 +31,15 @@ spec:
       failureThreshold: 3
       httpGet:
         path: /readyz
-        port: 10259
+        port: probe-port
         scheme: HTTPS
       periodSeconds: 3
       timeoutSeconds: 15
       initialDelaySeconds: 5
+    ports:
+    - containerPort: 10259
+      name: probe-port
+      protocol: TCP
     resources:
       requests:
         cpu: 100m
@@ -43,7 +47,7 @@ spec:
       failureThreshold: 24
       httpGet:
         path: /livez
-        port: 10259
+        port: probe-port
         scheme: HTTPS
       initialDelaySeconds: 10
       periodSeconds: 10

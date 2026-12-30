@@ -37,7 +37,7 @@ Begin at the [Preface] and follow the "Next" links at the bottom of each page.
 * [Cluster Install on AWS]
   * [Prepare Cloud Machines for Cluster Install]
   * [Install Kubernetes Packages]
-  * [Build A kubeadm Init Config]
+  * [Build A kubeadm Init Config for AWC VPC CNI]
   * [kubeadm Cluster Install on AWS]
   * [Install AWS Load Balancer Controller]
   * [Join Worker Nodes]
@@ -132,7 +132,7 @@ Begin at the [Preface] and follow the "Next" links at the bottom of each page.
 [Cluster Install on AWS]: /kubernetes/006.0-cluster-install-on-aws.md
 [Prepare Cloud Machines for Cluster Install]: /kubernetes/006.1-deploy-infrastructure.md
 [Install Kubernetes Packages]: /kubernetes/006.3-install-ecr-credential-provider.md
-[Build A kubeadm Init Config]: /kubernetes/006.4-build-kubeadm-init-config.md
+[Build A kubeadm Init Config for AWC VPC CNI]: /kubernetes/006.4-build-kubeadm-init-config-for-aws-vpc-cni.md
 [kubeadm Cluster Install on AWS]: /kubernetes/006.5-kubeadm-cluster-install-aws.md
 [Install AWS Load Balancer Controller]: /kubernetes/006.8-install-aws-load-balancer-controller.md
 [Join Worker Nodes]: /kubernetes/006.9-join-worker-nodes.md

@@ -11,25 +11,31 @@ metadata:
 spec:
   containers:
   - command:
-    - etcd
+    - "etcd"
     - "--advertise-client-urls=https://${ADVERTISE_ADDRESS_URL}:2379"
-    - "--listen-client-urls=https://[::1]:2379,https://${ADVERTISE_ADDRESS_URL}:2379"
-    - --cert-file=/etc/kubernetes/pki/etcd/server.crt
-    - --key-file=/etc/kubernetes/pki/etcd/server.key
-    - --trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt
-    - --data-dir=/var/lib/etcd
+    - "--listen-client-urls=https://${ADVERTISE_ADDRESS_URL}:2379,https://[::1]:2379"
+    - "--cert-file=/etc/kubernetes/pki/etcd/server.crt"
+    - "--key-file=/etc/kubernetes/pki/etcd/server.key"
+    - "--trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt"
+    - "--data-dir=/var/lib/etcd"
     - "--initial-advertise-peer-urls=https://${ADVERTISE_ADDRESS_URL}:2380"
-    - "--initial-cluster=${HOSTNAME}=https://${ADVERTISE_ADDRESS_URL}:2380"
-    - "--listen-client-http-urls=http://${ADVERTISE_ADDRESS_URL}:2381"
-    - "--listen-peer-urls=https://${ADVERTISE_ADDRESS_URL}:2380"
-    - --name=${HOSTNAME}
-    - --peer-cert-file=/etc/kubernetes/pki/etcd/peer.crt
-    - --peer-client-cert-auth=true
-    - --peer-key-file=/etc/kubernetes/pki/etcd/peer.key
-    - --peer-trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt
-    - --snapshot-count=10000
+    - "--name=etcd-01"
+    - "--initial-cluster=etcd-01=https://${ADVERTISE_ADDRESS_URL}:2380"
+    - "--listen-client-http-urls=https://[::1]:2381"
+    - "--listen-metrics-urls=http://[::1]:2382"
+    - "--listen-peer-urls=https://[::1]:2380"
+    - "--peer-cert-file=/etc/kubernetes/pki/etcd/peer.crt"
+    - "--peer-client-cert-auth=true"
+    - "--peer-key-file=/etc/kubernetes/pki/etcd/peer.key"
+    - "--peer-trusted-ca-file=/etc/kubernetes/pki/etcd/ca.crt"
+    - "--snapshot-count=10000"
     - "--warning-apply-duration=200ms"
-    #- --client-cert-auth=true
+    - "--client-cert-auth=true"
+    - "--logger=zap"
+    - "--log-outputs=stderr"
+    - "--enable-pprof=false"
+    - "--socket-reuse-port=true"
+    - "--socket-reuse-address=true"
     name: etcd
     image: "registry.k8s.io/etcd:${ETCD_IMG_VER}"
     imagePullPolicy: IfNotPresent
@@ -40,8 +46,9 @@ spec:
     livenessProbe:
       failureThreshold: 8
       httpGet:
+        host: "::1"
         path: /livez
-        port: 2381
+        port: 2382
         scheme: HTTP
       initialDelaySeconds: 10
       periodSeconds: 10
@@ -49,20 +56,22 @@ spec:
     readinessProbe:
       failureThreshold: 3
       httpGet:
+        host: "::1"
         path: /readyz
-        port: 2381
+        port: 2382
         scheme: HTTP
       periodSeconds: 1
       timeoutSeconds: 15
     startupProbe:
       failureThreshold: 8
       httpGet:
+        host: "::1"
         path: /readyz
-        port: 2381
+        port: 2382
         scheme: HTTP
-      initialDelaySeconds: 10
-      periodSeconds: 10
-      timeoutSeconds: 15
+      initialDelaySeconds: 30
+      periodSeconds: 2
+      timeoutSeconds: 5
     volumeMounts:
     - mountPath: /var/lib/etcd
       name: etcd-data

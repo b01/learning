@@ -10,7 +10,7 @@ spec:
   containers:
   - command:
     - kube-controller-manager
-    - "--bind-address=::"
+    - '--bind-address=::'
     - "--allocate-node-cidrs=true"
     - --authentication-kubeconfig=/etc/kubernetes/controller-manager.conf
     - --authorization-kubeconfig=/etc/kubernetes/controller-manager.conf
@@ -27,8 +27,19 @@ spec:
     - --service-account-private-key-file=/etc/kubernetes/pki/sa.key
     - "--service-cluster-ip-range=${SERVICE_CIDRS}"
     - "--use-service-account-credentials=true"
+    - "--feature-gates=kube:ClusterTrustBundle=true"
+    - "--feature-gates=kube:LoggingAlphaOptions=true"
+    - "--feature-gates=kube:ContextualLogging=true"
+    - "--feature-gates=kube:GracefulNodeShutdown=true"
+    - "--feature-gates=kube:ClusterTrustBundleProjection=true"
+    - "--controller-shutdown-timeout=30s"
+    - "--legacy-service-account-token-clean-up-period=24h0m0s"
     image: "registry.k8s.io/kube-controller-manager:${KUBE_IMG_VER}"
     imagePullPolicy: IfNotPresent
+    name: kube-controller-manager
+    resources:
+      requests:
+        cpu: 200m
     livenessProbe:
       failureThreshold: 8
       httpGet:
@@ -38,10 +49,6 @@ spec:
       initialDelaySeconds: 10
       periodSeconds: 10
       timeoutSeconds: 15
-    name: kube-controller-manager
-    resources:
-      requests:
-        cpu: 200m
     startupProbe:
       failureThreshold: 24
       httpGet:
@@ -107,8 +114,3 @@ spec:
       path: /usr/share/ca-certificates
       type: DirectoryOrCreate
     name: usr-share-ca-certificates
-
-#  "Controller is disabled by a feature gate" controller="podcertificaterequest-cleaner-controller" requiredFeatureGates=["PodCertificateRequest"]
-#I0813 15:17:35.922930       1 controllermanager.go:579] "Warning: skipping controller" controller="podcertificaterequest-cleaner-controller"
-#  Controller is disabled by a feature gate" controller="kube-apiserver-serving-clustertrustbundle-publisher-controller" requiredFeatureGates=["ClusterTrustBundle"]
-#I0813 15:17:36.273009       1 controllermanager.go:579] "Warning: skipping controller" controller="kube-apiserver-serving-clustertrustbundle-publisher-controller"

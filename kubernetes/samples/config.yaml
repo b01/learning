@@ -22,7 +22,6 @@ clusterDNS:
 clusterDomain: cluster.local
 containerRuntimeEndpoint: "unix:///var/run/containerd/containerd.sock"
 healthzBindAddress: ::1
-healthzPort: 10248
 imageMinimumGCAge: 4h
 kind: KubeletConfiguration
 logging:
@@ -40,3 +39,4 @@ shutdownGracePeriodCriticalPods: 15s
 staticPodPath: /etc/kubernetes/manifests
 serverTLSBootstrap: true
 rotateCertificates: true
+address: "::"
