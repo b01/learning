@@ -26,3 +26,6 @@ designed for /48 routing blocks, for which user may create multiple subnets.
 * Unicast address - a one-to-one transmission from one point in a network to
 another point; that is one sender and one receiver, each identified by a network
 address.
+
+* DNS64 - is a network mechanism that synthesizes IPv6 (AAAA) records from IPv4
+  (A) records to allow IPv6-only clients to communicate with IPv4-only servers.
