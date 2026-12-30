@@ -4,6 +4,61 @@ Notes for in general everyday shelling.
 
 Be sure to also check out [Bash Features] for all your Bashy needs!
 
+## Case Statements
+
+### In Array
+
+If your items are stored in a space-delimited variable, pad both the list and
+the search target with spaces inside a case statement to ensure exact word
+matches (preventing partial matches like app matching apple):
+
+```shell
+items="apple banana cherry"
+target="banana"
+
+case " $items " in
+    *" $target "*)
+        echo "Found $target"
+        ;;
+    *)
+        echo "$target not found"
+        ;;
+esac
+```
+
+## For Loop
+
+Because spaces are part of the shell's default Internal Field Separator ($IFS),
+leaving the variable unquoted in the loop header forces the shell to split it
+into separate items.
+
+```shell
+items="apple banana cherry"
+
+for item in $items
+do
+    echo "${item}"
+done
+```
+
+If you are using Bash and your string might contain wildcards (*, ?) or
+tabs/newlines you do not want to split on, convert the string into an array
+first using read -ra, as shown in
+
+```shell
+#!/bin/bash
+items="apple banana *.txt"
+
+# Split strictly on spaces into an array without globbing
+IFS=' ' read -r -a item_array <<< "$items"
+
+for item in "${item_array[@]}"
+do
+    echo "${item}"
+done
+```
+
+
 ## Unix Philosophy
 
 1. Write programs that do one thing and do it well.
