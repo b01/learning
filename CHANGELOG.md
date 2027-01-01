@@ -5,6 +5,75 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0]
+
+### Added
+
+- Learning Python Basics
+- Learning Linux Note on install Command
+- Learning Linux Notes On Permissions
+- Learning Linux Kernel
+- Learning Kubernetes Sidecar Guide and Example
+- Learning Kubernetes with More Guides and Exercises
+- Learning Kubernetes - Local Path Provisioner
+- Learning Kubernetes - Generate a Client Cert
+- Learning Kubernetes Additional Content
+- Learning Kubernetes Nodes
+- Learning Kubernetes - Kustomize
+- Learning Kubernetes Resource Limits & Quotas
+- Learning Kubernetes Table of Contents
+- Learning Kubernetes: Metrics Server CLI Help
+- Learning Linux and Shell
+- Learning Kubernetes Simulator B
+
+### Changed
+
+- Learning Kubernetes Update 2026-06-25-01
+- Learning Streaming Twitch.tv Tags
+- Learning Streaming
+- Learning Linux Send Output To A File and Stdout
+- Learning Kubernetes TLS Bootstrapping
+- Learning Kubernetes Cluster Install
+- Learning Kubernetes Gateway API
+- Learning Kubernetes Cluster Networking
+- Learning Kubernetes For the CKA
+- Learning Kubernetes RBAC
+- Learning Kubernetes - CK-X Simulator CKA
+- Learning Kubernetes - Taints and Tolerations
+- Learning Kubernetes Install Metrics Server
+- Learning Kubernetes New ResourceChapter
+- Learning Kubernetes PVC
+- Learning Kubernetes Simulator
+- Learning Virutal Machines - K8s Base VM
+- Learning Kubernetes Exam Questions
+- Learning Kubernetes Reoganize Sections
+- Learning Kubernetes: Generate TLS Certs
+- Learning Kubernetes - Metrics Server Install
+- Learning Kubernetes - Simulator A - Answers
+- Learning Linux Reorganizing Content
+- Learning Kubernetes Helm Install
+- Learning Kuberntes Chapter 6 Refresh
+- Learning Kubernetes - CKA Exam Resources
+- Learning Kubernetes CKA Exam Allowed Resources
+- Learning Kubernetes
+- Learning Kubernetes Vagrantfile Update
+- Learning Kubernetes
+- Learning Virtual Machines - Kubernetes Node VM
+- Learning Kubernetes - Continue Organizing
+- Learning Virtual Machines - Kubernetes Node
+- Learning Kubernetes Image
+
+### Fixed
+
+- Learning Kubernetes Links
+- Learning Kubernetes ToC
+- Learning Kubernetes ToC
+
+### Removed
+
+- Extra Statment
+- Learning Kubernetes Build Base VM
+
 ## [0.11.5]
 
 ### Fixed
