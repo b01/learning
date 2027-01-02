@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0]
+
+### Added
+
+- Learning Linux Case Statements
+- Learning Linux Logs
+- Learning Linux Command ss
+- Learning Ubuntu Memory
+- Learning Virtual Machines WSL and VirtualBox
+- Learning Networking IPv4 and IPv6 Communication
+- Learning Networking Quick Reminder
+- Learning Networking Default Gateway
+- Learning Networking - Subnetting
+- Learning Networking
+
+### Changed
+
+- Networking Definition Update
+- Learning Linux
+
+### Regular Maintenance
+
+- Learning Linux Command ld
+
 ## [0.12.0]
 
 ### Added
